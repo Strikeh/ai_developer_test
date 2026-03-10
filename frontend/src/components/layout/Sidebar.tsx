@@ -1,18 +1,18 @@
 ﻿"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { MessageSquare, FileText, History, Settings } from 'lucide-react';
-import Image from 'next/image';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { MessageSquare, FileText, History, Settings } from "lucide-react";
+import Image from "next/image";
 
 export function Sidebar() {
   const pathname = usePathname();
 
   const navItems = [
-    { label: 'Ask', icon: MessageSquare, href: '/' },
-    { label: 'Documents', icon: FileText, href: '/documents' },
-    { label: 'History', icon: History, href: '/history' },
-    { label: 'Settings', icon: Settings, href: '/settings' },
+    { label: "Ask", icon: MessageSquare, href: "/" },
+    { label: "Documents", icon: FileText, href: "/documents" },
+    { label: "History", icon: History, href: "/history" },
+    { label: "Settings", icon: Settings, href: "/settings" },
   ];
 
   return (
@@ -38,12 +38,14 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                isActive 
-                  ? 'bg-bk-yellow text-white shadow-sm shadow-bk-yellow/20' 
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 transparent'
+                isActive
+                  ? "bg-bk-yellow text-white shadow-sm shadow-bk-yellow/20"
+                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 transparent"
               }`}
             >
-              <item.icon className={`h-4 w-4 ${isActive ? 'text-white' : 'text-gray-400'}`} />
+              <item.icon
+                className={`h-4 w-4 ${isActive ? "text-white" : "text-gray-400"}`}
+              />
               {item.label}
             </Link>
           );

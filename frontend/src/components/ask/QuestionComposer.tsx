@@ -1,7 +1,7 @@
 ﻿"use client";
 
-import { useState, KeyboardEvent } from 'react';
-import { ArrowUp, Hash } from 'lucide-react';
+import { useState, KeyboardEvent } from "react";
+import { ArrowUp, Hash } from "lucide-react";
 
 interface QuestionComposerProps {
   onAsk: (question: string) => void;
@@ -15,18 +15,18 @@ const SUGGESTIONS = [
 ];
 
 export function QuestionComposer({ onAsk, isLoading }: QuestionComposerProps) {
-  const [question, setQuestion] = useState('');
+  const [question, setQuestion] = useState("");
   const canSubmit = !!question.trim() && !isLoading;
 
   const handleSubmit = () => {
     if (canSubmit) {
       onAsk(question);
-      setQuestion('');
+      setQuestion("");
     }
   };
 
   const handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSubmit();
     }
@@ -46,7 +46,11 @@ export function QuestionComposer({ onAsk, isLoading }: QuestionComposerProps) {
         />
         <div className="flex justify-between items-center w-full px-2 pb-1">
           <div className="text-xs text-bk-text-muted flex items-center gap-1">
-            <span>Press <kbd className="font-mono bg-gray-100 px-1 rounded">Enter</kbd> to ask</span>
+            <span>
+              Press{" "}
+              <kbd className="font-mono bg-gray-100 px-1 rounded">Enter</kbd> to
+              ask
+            </span>
           </div>
           <button
             onClick={handleSubmit}
@@ -54,13 +58,14 @@ export function QuestionComposer({ onAsk, isLoading }: QuestionComposerProps) {
             aria-label="Verstuur vraag"
             className="inline-flex items-center gap-2 rounded-lg px-4 h-9 text-sm font-semibold transition-all bg-bk-yellow text-white hover:bg-bk-yellow-hover disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed shadow-sm"
           >
-            {isLoading
-              ? <span className="animate-spin text-base leading-none">◌</span>
-              : <>
-                  <ArrowUp className="h-4 w-4 stroke-[3] shrink-0" />
-                  <span>Verstuur</span>
-                </>
-            }
+            {isLoading ? (
+              <span className="animate-spin text-base leading-none">◌</span>
+            ) : (
+              <>
+                <ArrowUp className="h-4 w-4 stroke-[3] shrink-0" />
+                <span>Verstuur</span>
+              </>
+            )}
           </button>
         </div>
       </div>
@@ -71,7 +76,7 @@ export function QuestionComposer({ onAsk, isLoading }: QuestionComposerProps) {
             key={suggestion}
             onClick={() => {
               onAsk(suggestion);
-              setQuestion('');
+              setQuestion("");
             }}
             disabled={isLoading}
             className="flex items-center gap-1.5 text-xs bg-white border border-bk-border rounded-full px-3 py-1.5 text-bk-text hover:bg-bk-yellow-light hover:text-bk-yellow-hover hover:border-bk-yellow/40 transition-colors disabled:opacity-50"
