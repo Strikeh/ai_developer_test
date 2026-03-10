@@ -65,6 +65,23 @@ Question
    {answer, sources, notes}
 ```
 
+## Web Interface
+
+### Ask Page
+![Ask Page](assets/images/ask.png)
+
+### Documents & Indexing
+![Documents](assets/images/docs.png)
+
+### Question History
+![History](assets/images/history.png)
+
+### Settings
+![Settings](assets/images/settings.png)
+
+## CLI Interface
+![CLI](assets/images/cli.png)
+
 ### Key Design Decisions
 
 | Decision | Rationale |
