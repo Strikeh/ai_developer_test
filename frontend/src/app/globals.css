@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bk-yellow: #FFB31A; /* Krachtiger en helderder geel, gebaseerd op de 'Start vandaag nog' knop */
+  --color-bk-yellow-light: #FFF8E6; /* Een schoner, minder bruin lichtgeel op de achtergrond */
+  --color-bk-yellow-hover: #FE9F00; /* Een touch oranje voor hover-states zoals op de rechterkant van de knop */
+  --color-bk-background: #FAFAFA;
+  --color-bk-surface: #FFFFFF;
+  --color-bk-border: #E5E7EB;
+  --color-bk-text: #2D3748;
+  --color-bk-text-muted: #718096;
+}
+
+:root {
+  --background: #FAFAFA;
+  --foreground: #111827;
+}
+
+/* Force light mode style to match requirements of a clean, bright BI tool */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-y: auto;
+}
+
+/* Ensure all clickable items have a pointer cursor */
+a, button, [role="button"], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], select, .cursor-pointer {
+  cursor: pointer;
+}
+
+/* Disabled elements revert to default/not-allowed */
+button:disabled, a[disabled], [role="button"][disabled] {
+  cursor: not-allowed;
+}

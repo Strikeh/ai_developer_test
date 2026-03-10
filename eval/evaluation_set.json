@@ -1,0 +1,92 @@
+﻿[
+  {
+    "question": "What is the difference between a block and a unit?",
+    "expected_summary": "A block groups units within a project. A unit is the smallest entity where financial administration occurs. Invoices belong to units, not blocks.",
+    "expected_source_files": ["project_overview.md", "project_model.md"],
+    "should_refuse": false
+  },
+  {
+    "question": "Can invoices exist on blocks?",
+    "expected_summary": "No. Invoices belong to units. Block-level invoicing was briefly tested but abandoned. Current system does not support it.",
+    "expected_source_files": ["finance_rules.txt", "project_overview.md", "project_model.md"],
+    "should_refuse": false
+  },
+  {
+    "question": "What are addendums used for?",
+    "expected_summary": "Addendums represent additional work not originally planned. They are added after a proposal is approved and affect cost tracking and margin.",
+    "expected_source_files": ["supplier_contracts.md", "supplier_workflow"],
+    "should_refuse": false
+  },
+  {
+    "question": "Who can approve supplier proposals?",
+    "expected_summary": "The Project Manager can approve supplier proposals. Suppliers and customers cannot.",
+    "expected_source_files": ["permission_matrix.txt", "permissions_internal.txt"],
+    "should_refuse": false
+  },
+  {
+    "question": "Which roles can modify financial configuration?",
+    "expected_summary": "Only the Administrator role can modify financial configuration.",
+    "expected_source_files": ["permission_matrix.txt", "permissions_internal.txt"],
+    "should_refuse": false
+  },
+  {
+    "question": "What happens when costs are approved after invoicing is completed?",
+    "expected_summary": "The system creates a separate invoice and warns administrators. The INVOICING_COMPLETED status does not fully prevent new invoices.",
+    "expected_source_files": ["invoicing_edge_cases.md", "finance_rules.txt"],
+    "should_refuse": false
+  },
+  {
+    "question": "Can new invoices still be created after invoicing is marked complete?",
+    "expected_summary": "Yes. If new costs are approved after INVOICING_COMPLETED, the system creates a separate invoice. PMs sometimes incorrectly assume completion prevents this.",
+    "expected_source_files": ["invoicing_edge_cases.md"],
+    "should_refuse": false
+  },
+  {
+    "question": "Are blocks financial entities?",
+    "expected_summary": "No. Blocks are structural/organizational groupings. Financial administration occurs at the unit level.",
+    "expected_source_files": ["project_overview.md", "finance_rules.txt"],
+    "should_refuse": false
+  },
+  {
+    "question": "Does the system support block-level invoices?",
+    "expected_summary": "No. Block-level invoicing was briefly tested but abandoned. The current system only supports invoices at the unit level.",
+    "expected_source_files": ["finance_rules.txt", "archived_specs_2019.md", "historical_changes.md"],
+    "should_refuse": false
+  },
+  {
+    "question": "What are the possible invoice statuses?",
+    "expected_summary": "Draft, Pending Approval, Approved, Sent, Paid.",
+    "expected_source_files": ["finance_rules.txt", "finance_notes.md"],
+    "should_refuse": false
+  },
+  {
+    "question": "How is margin calculated?",
+    "expected_summary": "project_margin = project_revenue - total_supplier_cost. Recalculated when proposals are approved, addendums created, or variation costs approved.",
+    "expected_source_files": ["cost_tracking.md"],
+    "should_refuse": false
+  },
+  {
+    "question": "Does the platform integrate with Stripe?",
+    "expected_summary": "The documentation does not mention any Stripe integration.",
+    "expected_source_files": [],
+    "should_refuse": true
+  },
+  {
+    "question": "Is SAP export supported?",
+    "expected_summary": "The documentation does not mention SAP export.",
+    "expected_source_files": [],
+    "should_refuse": true
+  },
+  {
+    "question": "Is there a mobile app?",
+    "expected_summary": "The documentation does not mention a mobile app.",
+    "expected_source_files": [],
+    "should_refuse": true
+  },
+  {
+    "question": "What is a proposal in the supplier workflow?",
+    "expected_summary": "A proposal is submitted by a supplier for a work item. It includes estimated cost, estimated timeline, and technical notes. It must be approved by a Project Manager.",
+    "expected_source_files": ["supplier_contracts.md", "supplier_workflow"],
+    "should_refuse": false
+  }
+]
