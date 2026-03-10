@@ -18,7 +18,7 @@ export function Sidebar() {
   return (
     <aside className="w-64 bg-bk-surface border-r border-bk-border h-screen flex flex-col fixed left-0 top-0">
       {/* Logo Area */}
-      <div className="h-20 shrink-0 flex items-center px-5 border-b border-bk-border overflow-hidden">
+      <div className="h-16 shrink-0 flex items-center px-5 border-b border-bk-border overflow-hidden">
         <Image
           src="/images/logo.png"
           alt="BK Projecten"

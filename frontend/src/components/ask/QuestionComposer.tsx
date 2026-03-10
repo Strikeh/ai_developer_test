@@ -21,6 +21,7 @@ export function QuestionComposer({ onAsk, isLoading }: QuestionComposerProps) {
   const handleSubmit = () => {
     if (canSubmit) {
       onAsk(question);
+      setQuestion('');
     }
   };
 
@@ -69,8 +70,8 @@ export function QuestionComposer({ onAsk, isLoading }: QuestionComposerProps) {
           <button
             key={suggestion}
             onClick={() => {
-              setQuestion(suggestion);
               onAsk(suggestion);
+              setQuestion('');
             }}
             disabled={isLoading}
             className="flex items-center gap-1.5 text-xs bg-white border border-bk-border rounded-full px-3 py-1.5 text-bk-text hover:bg-bk-yellow-light hover:text-bk-yellow-hover hover:border-bk-yellow/40 transition-colors disabled:opacity-50"
