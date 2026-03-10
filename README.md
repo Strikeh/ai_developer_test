@@ -116,7 +116,7 @@ python scripts/ask.py "Who can approve supplier proposals?"
 uvicorn app.main:app --reload --port 8000
 ```
 
-Ochtendquery via curl:
+query via curl:
 ```bash
 curl -X POST http://localhost:8000/ask \
   -H "Content-Type: application/json" \
