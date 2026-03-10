@@ -113,8 +113,10 @@ python scripts/ask.py "Who can approve supplier proposals?"
 ### Start de API server
 
 ```bash
-uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --reload --port 8000
 ```
+
+> **Windows-opmerking:** gebruik altijd `python -m uvicorn` in plaats van `uvicorn` direct. Op Windows (zeker met de Store-versie van Python) staat de scripts-map vaak niet in het PATH, waardoor `uvicorn` als commando niet herkend wordt.
 
 query via curl:
 ```bash
@@ -129,13 +131,15 @@ curl -X POST http://localhost:8000/ask \
 
 ```bash
 # Terminal 1 — backend
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
-# Terminal 2 — frontend
-cd frontend
+# Terminal 2 — frontend (navigeer expliciet naar de frontend-submap)
+cd rag_assistant/frontend
 npm install      # eenmalig
 npm run dev
 ```
+
+> **Belangrijk:** voer `npm install` en `npm run dev` altijd uit vanuit de `rag_assistant/frontend/` map, niet vanuit `rag_assistant/` zelf. Anders kan de module resolution voor Tailwind CSS mislopen.
 
 Open daarna [http://localhost:3000](http://localhost:3000) in de browser.
 
@@ -311,7 +315,7 @@ De webinterface is een **Next.js 15**-applicatie met Tailwind CSS, die communice
 ```bash
 # Stap 1 — backend draaien
 cd rag_assistant
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 # Stap 2 — frontend draaien (apart terminal-venster)
 cd rag_assistant/frontend
